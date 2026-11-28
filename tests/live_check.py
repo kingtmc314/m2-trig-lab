@@ -1,6 +1,8 @@
+import os
+
 from playwright.sync_api import sync_playwright
 
-URL = "https://kingtmc314.github.io/m2-trig-lab/"
+URL = os.environ.get("URL", "https://kingtmc314.github.io/m2-trig-lab/")
 
 with sync_playwright() as p:
     browser = p.chromium.launch()

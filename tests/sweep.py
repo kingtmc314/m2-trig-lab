@@ -1,10 +1,11 @@
 """End-to-end sweep: all six modules, sliders, steps, tabs, KaTeX, console."""
 import json
 import math
+import os
 import sys
 from playwright.sync_api import sync_playwright
 
-BASE = "http://localhost:5173/"
+BASE = os.environ.get("BASE", "http://localhost:5173/")
 OUT = []
 
 
