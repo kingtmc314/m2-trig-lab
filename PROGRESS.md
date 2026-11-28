@@ -2,6 +2,7 @@
 
 Project: Vite 7 + React 19 + Tailwind v4 + KaTeX 0.16 + Canvas 2D.
 Repo: `kingtmc314/m2-trig-lab` · GitHub Pages.
+Live: https://kingtmc314.github.io/m2-trig-lab/ (source: `gh-pages` branch, root).
 
 ## Delivered
 - Six modules wired in `src/modules/registry.jsx`: unit circle, transformations, compound angle,

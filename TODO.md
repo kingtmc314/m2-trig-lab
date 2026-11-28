@@ -35,10 +35,11 @@
 
 ## 發佈
 
-- [ ] 建立公開 GitHub repo `kingtmc314/m2-trig-lab`
-- [ ] 推送 `main`
-- [ ] 發佈 `dist/` 到 `gh-pages`（含 `.nojekyll`）
-- [ ] 啟用 GitHub Pages 並驗證網址
+- [x] 建立公開 GitHub repo `kingtmc314/m2-trig-lab`
+- [x] 推送 `main`
+- [x] 發佈 `dist/` 到 `gh-pages`（含 `.nojekyll`）
+- [x] 啟用 GitHub Pages 並驗證網址
+- [x] 線上版 200、KaTeX 0 錯誤、Console 0 錯誤
 
 ## 可選未來改進
 

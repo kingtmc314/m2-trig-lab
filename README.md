@@ -83,14 +83,19 @@ src/
 
 ## 部署 · Deployment
 
-本專案以相對路徑 `base: './'` 建置，適合 GitHub Pages 專案網站：
+本專案以相對路徑 `base: './'` 建置，適合 GitHub Pages 專案網站。`main` 分支保存原始碼，
+`gh-pages` 分支保存建置產物；GitHub Pages 的來源設為 `gh-pages` 分支的 `/` 根目錄。
 
 ```bash
 npm run build
-# 將 dist/ 發佈到 gh-pages 分支（含 .nojekyll）
+cp -r dist /tmp/m2-deploy && cd /tmp/m2-deploy
+touch .nojekyll
+git init -b gh-pages && git add -A && git commit -m "Deploy"
+git remote add origin https://github.com/kingtmc314/m2-trig-lab.git
+git push -f origin gh-pages
 ```
 
-GitHub Actions 亦可直接使用 `actions/upload-pages-artifact` + `actions/deploy-pages`。
+更新網站時，重新執行 `npm run build`，將新的 `dist/` 內容推送到 `gh-pages` 即可。
 
 ## 授權 · License
 
