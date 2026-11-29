@@ -1,0 +1,44 @@
+== desktop 1280x900 ==
+  simulator initial: katexErr=0 scrollWidth=1280 (vw=1280)
+  problem triple-fraction: katexErr=0 scrollWidth=1280 (vw=1280)
+  solved triple-fraction in 4 steps
+  solved triple-fraction: katexErr=0 scrollWidth=1280 (vw=1280)
+  problem double-fraction: katexErr=0 scrollWidth=1280 (vw=1280)
+  solved double-fraction in 4 steps
+  solved double-fraction: katexErr=0 scrollWidth=1280 (vw=1280)
+  problem quartic: katexErr=0 scrollWidth=1280 (vw=1280)
+  solved quartic in 3 steps
+  solved quartic: katexErr=0 scrollWidth=1280 (vw=1280)
+  problem tan-cot: katexErr=0 scrollWidth=1280 (vw=1280)
+  solved tan-cot in 4 steps
+  solved tan-cot: katexErr=0 scrollWidth=1280 (vw=1280)
+  problem cos-over-one-plus-sin: katexErr=0 scrollWidth=1280 (vw=1280)
+  solved cos-over-one-plus-sin in 4 steps
+  solved cos-over-one-plus-sin: katexErr=0 scrollWidth=1280 (vw=1280)
+  problem sum-to-product: katexErr=0 scrollWidth=1280 (vw=1280)
+  solved sum-to-product in 3 steps
+  solved sum-to-product: katexErr=0 scrollWidth=1280 (vw=1280)
+  simulator EN: katexErr=0 scrollWidth=1280 (vw=1280)
+  console/page errors: []
+== mobile 390x844 ==
+  simulator initial: katexErr=0 scrollWidth=390 (vw=390)
+  problem triple-fraction: katexErr=0 scrollWidth=390 (vw=390)
+  solved triple-fraction in 4 steps
+  solved triple-fraction: katexErr=0 scrollWidth=390 (vw=390)
+  problem double-fraction: katexErr=0 scrollWidth=390 (vw=390)
+  solved double-fraction in 4 steps
+  solved double-fraction: katexErr=0 scrollWidth=390 (vw=390)
+  problem quartic: katexErr=0 scrollWidth=390 (vw=390)
+  solved quartic in 3 steps
+  solved quartic: katexErr=0 scrollWidth=390 (vw=390)
+  problem tan-cot: katexErr=0 scrollWidth=390 (vw=390)
+  solved tan-cot in 4 steps
+  solved tan-cot: katexErr=0 scrollWidth=390 (vw=390)
+  problem cos-over-one-plus-sin: katexErr=0 scrollWidth=390 (vw=390)
+  solved cos-over-one-plus-sin in 4 steps
+  solved cos-over-one-plus-sin: katexErr=0 scrollWidth=390 (vw=390)
+  problem sum-to-product: katexErr=0 scrollWidth=390 (vw=390)
+  solved sum-to-product in 3 steps
+  solved sum-to-product: katexErr=0 scrollWidth=390 (vw=390)
+  simulator EN: katexErr=0 scrollWidth=390 (vw=390)
+  console/page errors: []

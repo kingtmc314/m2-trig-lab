@@ -4,6 +4,8 @@ import { Panel, Segmented, StepNav, PitfallCard } from '../../components/ui/Pane
 import { Slider } from '../../components/ui/Slider.jsx';
 import { Tex } from '../../components/ui/Math.jsx';
 import { ExamCanvas } from './ExamCanvas.jsx';
+import { IdentitySimulator } from './IdentitySimulator.jsx';
+import { IDENTITY_PITFALLS } from './identityProblems.js';
 import { fmt } from '../../lib/format.js';
 import { piText } from '../../lib/exact.js';
 
@@ -585,6 +587,7 @@ function CalculusProblem() {
 export function ExamStudioModule() {
   const { t } = useLang();
   const [active, setActive] = useState(0);
+  const [simulator, setSimulator] = useState(false);
 
   const problems = [
     {
@@ -675,10 +678,10 @@ export function ExamStudioModule() {
     <div className="space-y-4">
       <Panel
         eyebrow={t('實戰工作台 · EXAM STUDIO', 'EXAM STUDIO')}
-        title={t('四類 DSE M2 三角題型', 'Four DSE M2 trigonometry question types')}
+        title={t('DSE M2 三角題型與證明模擬器', 'DSE M2 question types and proof simulator')}
         subtitle={t(
-          '選一類題型，左邊看圖像如何驗證答案，右邊逐步拆解代數。每題都附考評局常見失分位。',
-          'Pick a question type: the graph verifies the answer on the left while the algebra unfolds step by step on the right, with the usual marking-scheme traps below.',
+          '選一類題型，左邊看圖像如何驗證答案，右邊逐步拆解代數；或開啟證明模擬器，自己一步一步證明恆等式。每題都附考評局常見失分位。',
+          'Pick a question type to see the graph verify the answer while the algebra unfolds, or open the proof simulator to build an identity proof yourself. Every view includes the usual marking-scheme traps.',
         )}
         bodyClassName="p-3 sm:p-4"
       >
@@ -689,7 +692,10 @@ export function ExamStudioModule() {
               <button
                 key={p.en}
                 type="button"
-                onClick={() => setActive(i)}
+                onClick={() => {
+                  setActive(i);
+                  setSimulator(false);
+                }}
                 className={`rounded-lg border px-2.5 py-2 text-left transition-colors ${
                   on
                     ? 'border-ink bg-ink text-white'
@@ -709,12 +715,47 @@ export function ExamStudioModule() {
           })}
         </div>
 
+        <button
+          type="button"
+          onClick={() => setSimulator((v) => !v)}
+          aria-pressed={simulator}
+          className={`mt-2 flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition-colors ${
+            simulator
+              ? 'border-signal bg-signal-soft/40'
+              : 'border-signal/40 bg-white hover:bg-signal-soft/20'
+          }`}
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <span
+              className={`grid h-7 w-7 shrink-0 place-items-center rounded-md text-[13px] font-semibold ${
+                simulator ? 'bg-signal text-white' : 'bg-signal-soft text-signal'
+              }`}
+            >
+              Σ
+            </span>
+            <span className="min-w-0">
+              <span className="eyebrow block text-[8px] text-signal">
+                {t('互動工具 · INTERACTIVE TOOL', 'INTERACTIVE TOOL')}
+              </span>
+              <span className="block truncate text-[11.5px] font-semibold text-ink">
+                {t('恆等式證明模擬器', 'Identity proof simulator')}
+              </span>
+            </span>
+          </span>
+          <span className="shrink-0 text-[10px] font-semibold text-signal">
+            {simulator ? t('返回四類題型', 'Back to question types') : t('開啟模擬器 →', 'Open simulator →')}
+          </span>
+        </button>
+
         <div className="mt-3 border-t border-rule-soft pt-3">
-          <Current />
+          {simulator ? <IdentitySimulator /> : <Current />}
         </div>
       </Panel>
 
-      <PitfallCard title={t('DSE 考評局常犯錯誤', 'Common exam pitfalls')} items={problems[active].pitfalls} />
+      <PitfallCard
+        title={t('DSE 考評局常犯錯誤', 'Common exam pitfalls')}
+        items={simulator ? IDENTITY_PITFALLS.map((p) => t(p.zh, p.en)) : problems[active].pitfalls}
+      />
     </div>
   );
 }

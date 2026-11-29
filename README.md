@@ -19,7 +19,7 @@ A bilingual (Traditional Chinese / English) interactive trigonometry lab for HKD
 | 03 | 複角公式幾何證明 | Compound Angle Formulae | 矩形內接直角三角形四步證明；內頁分頁「複角／二倍角／三倍角」，各設五步動畫推導、左右兩邊重合圖與即時數值核對 |
 | 04 | 和差化積與波形疊加 | Sum-to-Product & Superposition | 內頁分頁「波形疊加／和差化積／積化和差」；拍頻與包絡線、四條和差化積與四條積化和差的五步推導、頻率滑桿及圖像核對 |
 | 05 | 微積分重要極限 | Limit of sin θ/θ | 三層面積夾逼、對數 θ 滑桿、收斂表、`lim sinθ/θ = 1` |
-| 06 | DSE M2 實戰解題工作台 | DSE Exam Studio | 通解、恆等式、輔角、微積分四類題型，逐步揭曉＋圖像驗證＋考評局常犯錯誤 |
+| 06 | DSE M2 實戰解題工作台 | DSE Exam Studio | 通解、恆等式、輔角、微積分四類題型，另設**恆等式證明模擬器**（6 條 DSE 恆等式、自選下一步、提示、數值核對、定義域） |
 
 每個單元均設有「DSE 考評局常犯錯誤」面板，針對定義域、角度制／弧度制、兩邊同除 `sin x` 漏解、輔角象限等常見失分位。
 
@@ -28,6 +28,7 @@ A bilingual (Traditional Chinese / English) interactive trigonometry lab for HKD
 - **全雙語介面**：一鍵切換繁體中文（香港書面語）／English，數學專有名詞同時顯示中英對照，語言選擇儲存於 `localStorage`。
 - **KaTeX 公式**：所有分數、根號、微積分符號、希臘字母與極限均以 KaTeX 渲染；Canvas 內的標籤則使用 Unicode 數學字元，避免出現原始 LaTeX。
 - **倍角與積化和差實驗室**：模組 3 加入二倍角、三倍角公式；模組 4 加入和差化積、積化和差公式。每個主題都有逐步動畫推導、公式總表、DSE 常犯錯誤，以及把恆等式左右兩邊同時畫出的 Canvas 圖像。
+- **恆等式證明模擬器**：模組 6 新增 6 條 DSE 常見恆等式，讓學生自己選擇下一步；每個選擇都有針對性解釋，並提供提示、完整證明、數值核對與定義域（包括分母為 0 的洞）。
 - **精確值引擎**：以 `Q(√2, √3)` 精確算術處理 15° 倍數的特殊角，顯示分數／根式及小數近似，而非只有浮點數。
 - **60 fps Canvas**：`requestAnimationFrame` + devicePixelRatio 自適應 + `ResizeObserver`，拖動滑桿與點 P 時保持流暢。
 - **響應式設計**：桌面左側單元導覽；手機頂部橫向分頁、單欄卡片、可捲動控制項，無水平溢出。
@@ -77,10 +78,10 @@ src/
 
 以 Playwright（Chromium）在 1280×900 及 390×844 兩種視窗完成互動驗收：
 
-- 逐一開啟六個單元、模組 3 的三個內頁分頁、模組 4 的三個內頁分頁，以及模組 6 的四個題型分頁。
+- 逐一開啟六個單元、模組 3 的三個內頁分頁、模組 4 的三個內頁分頁，以及模組 6 的四個題型分頁與恆等式證明模擬器。
 - 掃描所有 range 滑桿（最小／最大／中間值），測試「下一步／上一步／重設」、預設組合、快速角度、拖動點 P、語言切換。
 - 檢查 `.katex-error` 數量為 0、Console／Page error 為 0、桌面與手機均無水平溢出。
-- 驗收腳本：`tests/sweep.py`（全站回歸）及 `tests/new_content_sweep.py`（倍角／和差化積／積化和差，桌面＋手機）；報告：`tests/sweep-report.txt`、`tests/new-content-report.txt`。
+- 驗收腳本：`tests/sweep.py`（全站回歸）、`tests/new_content_sweep.py`（倍角／和差化積／積化和差）及 `tests/identity_simulator.py`（六條恆等式、錯誤選項、提示、數值核對、中英文，桌面＋手機）；報告：`tests/sweep-report.txt`、`tests/new-content-report.txt`、`tests/identity-simulator-report.txt`。
 
 ## 部署 · Deployment
 

@@ -22,14 +22,26 @@ Live: https://kingtmc314.github.io/m2-trig-lab/ (source: `gh-pages` branch, root
 - Formula-sheet `aligned` block uses `String.raw`; JSX attribute strings treat backslashes literally,
   so LaTeX in JSX attributes must not be double-escaped.
 
+## Identity-proof simulator
+- Module 6 now has a dedicated simulator launcher below the four question types.
+- `identityProblems.js` contains six DSE-style identities as small proof state machines: triple-angle
+  fractions, double-angle fraction, quartic difference, tan + cot, cos2/(1+sin2), and sum-to-product.
+- `IdentitySimulator.jsx` lets students choose each next move, gives targeted feedback for
+  distractors, offers hints and a full proof, shows the current LHS, tracks completed steps, and
+  includes a live numeric check with domain holes.
+- The six proofs are 3–4 steps each. Every correct choice is stored with its resulting expression and
+  reason; wrong choices explain why the move is unhelpful or invalid at that point.
+
 ## QA evidence
 - `tests/sweep.py` at 1280×900: all six modules and four exam sub-tabs, every range slider,
   step navigation, presets, P drag, EN/ZH switch.
 - `tests/new_content_sweep.py` at 1280×900 and 390×844: all three Module 3 tabs, all three Module 4
   tabs, sin/cos toggles, sliders, step navigation, live checks, formula sheets and EN labels.
+- `tests/identity_simulator.py` at 1280×900 and 390×844: all six identities, hints, a distractor,
+  every correct step, completion, undefined θ = π/2, defined θ = π/4 and EN labels.
 - Results: 0 `.katex-error`, 0 console/page errors, no horizontal overflow.
 - 390×844 pass: no horizontal overflow; compact canvas labels on narrow widths.
-- `npm run build` succeeds (625 kB JS, 192 kB gzip; chunk-size warning only).
+- `npm run build` succeeds (705 kB JS, 214 kB gzip; chunk-size warning only).
 
 ## Notes
 - Canvas text must never receive LaTeX; use `piText` / plain Unicode instead.
