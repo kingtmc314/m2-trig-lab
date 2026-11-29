@@ -89,8 +89,12 @@ def run(width, height, tag):
                 steps += 1
             assert steps > 0, f"no correct choice for {pid}"
             assert page.get_by_text("證明完成").count() >= 1, f"proof did not complete for {pid}"
+            assert page.get_by_text("完整證明 · FULL PROOF").count() >= 1, f"model proof not revealed for {pid}"
+            assert page.get_by_role("button", name="收起完整證明").count() >= 1, f"model proof toggle state wrong for {pid}"
             log(f"  solved {pid} in {steps} steps")
             check_page(page, f"solved {pid}", width)
+            if i == 0:
+                page.screenshot(path=f"shots/{tag}-identity-complete.png", full_page=True)
 
         # Undefined numeric angle on the first problem.
         chips.nth(0).click()

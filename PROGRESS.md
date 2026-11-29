@@ -31,6 +31,8 @@ Live: https://kingtmc314.github.io/m2-trig-lab/ (source: `gh-pages` branch, root
   includes a live numeric check with domain holes.
 - The six proofs are 3–4 steps each. Every correct choice is stored with its resulting expression and
   reason; wrong choices explain why the move is unhelpful or invalid at that point.
+- On the final correct step the complete model proof opens automatically, so the finished state
+  doubles as a DSE-style answer template rather than leaving an empty workspace.
 
 ## QA evidence
 - `tests/sweep.py` at 1280×900: all six modules and four exam sub-tabs, every range slider,

@@ -67,6 +67,7 @@ export function IdentitySimulator() {
     ]);
     setFeedback({ type: 'correct', id: choice.id, zh: choice.whyZh, en: choice.whyEn });
     setHint(false);
+    if (history.length + 1 >= problem.steps.length) setShowProof(true);
   };
 
   const presets = [
@@ -195,6 +196,12 @@ export function IdentitySimulator() {
                     {showProof ? t('收起完整證明', 'Hide full proof') : t('查看完整證明', 'View full proof')}
                   </button>
                 </div>
+                <p className="mt-1.5 text-[9px] leading-relaxed text-mute">
+                  {t(
+                    '下面的完整證明就是 DSE 答卷可以照寫的版本；每一步都標明所用公式。',
+                    'The full proof below is a model DSE answer; every line names the formula used.',
+                  )}
+                </p>
               </div>
             ) : (
               <div className="mt-2 rounded-lg border border-rule bg-white p-3">
