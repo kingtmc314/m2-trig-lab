@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useLang } from '../../i18n/LanguageContext.jsx';
-import { Panel, StepNav, PitfallCard } from '../../components/ui/Panel.jsx';
+import { Panel, StepNav, Segmented, PitfallCard } from '../../components/ui/Panel.jsx';
 import { Slider } from '../../components/ui/Slider.jsx';
 import { Tex } from '../../components/ui/Math.jsx';
 import { CompoundCanvas } from './CompoundCanvas.jsx';
+import { MultipleAngleLab } from './MultipleAngleLab.jsx';
 import { fmt } from '../../lib/format.js';
 
 const MAX_SUM = 78;
@@ -13,6 +14,7 @@ export function CompoundAngleModule() {
   const [A, setA] = useState(34);
   const [B, setB] = useState(22);
   const [step, setStep] = useState(0);
+  const [view, setView] = useState('compound');
 
   const changeA = (v) => {
     const a = Math.min(v, MAX_SUM - 5);
@@ -105,6 +107,23 @@ export function CompoundAngleModule() {
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Segmented
+          value={view}
+          onChange={setView}
+          options={[
+            { value: 'compound', label: t('複角公式', 'Compound') },
+            { value: 'double', label: t('二倍角', 'Double angle') },
+            { value: 'triple', label: t('三倍角', 'Triple angle') },
+          ]}
+        />
+        <span className="text-[10.5px] text-mute">
+          {t('同一個複角公式，推出三組結果', 'One compound formula, three families of results')}
+        </span>
+      </div>
+
+      {view === 'compound' ? (
+        <>
       <Panel
         eyebrow={t('幾何證明 · GEOMETRIC PROOF', 'GEOMETRIC PROOF')}
         title={t('矩形內的兩個投影', 'Two projections inside one rectangle')}
@@ -337,6 +356,10 @@ export function CompoundAngleModule() {
           ),
         ]}
       />
+        </>
+      ) : (
+        <MultipleAngleLab mode={view} />
+      )}
     </div>
   );
 }

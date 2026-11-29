@@ -12,9 +12,21 @@ Live: https://kingtmc314.github.io/m2-trig-lab/ (source: `gh-pages` branch, root
   DPR-aware `useCanvas` hook.
 - README, TODO, QA sweep script.
 
+## Multiple-angle and sum/product expansion
+- Module 3 tabs: compound-angle proof, double angle, triple angle. Each multiple-angle tab has a
+  five-step animated derivation, a formula sheet, DSE pitfalls, a sin/cos graph toggle and a live
+  LHS/RHS numerical check. `MultipleAngleCanvas.jsx` overlays both sides of the identity.
+- Module 4 tabs: wave superposition, sum-to-product, product-to-sum. `FormulaLab.jsx` derives all
+  four formulae in each family over five steps, with frequency sliders, live checks, formula sheets
+  and pitfalls. `FormulaCanvas.jsx` plots both sides over x ∈ [−2π, 2π].
+- Formula-sheet `aligned` block uses `String.raw`; JSX attribute strings treat backslashes literally,
+  so LaTeX in JSX attributes must not be double-escaped.
+
 ## QA evidence
 - `tests/sweep.py` at 1280×900: all six modules and four exam sub-tabs, every range slider,
   step navigation, presets, P drag, EN/ZH switch.
+- `tests/new_content_sweep.py` at 1280×900 and 390×844: all three Module 3 tabs, all three Module 4
+  tabs, sin/cos toggles, sliders, step navigation, live checks, formula sheets and EN labels.
 - Results: 0 `.katex-error`, 0 console/page errors, no horizontal overflow.
 - 390×844 pass: no horizontal overflow; compact canvas labels on narrow widths.
 - `npm run build` succeeds (625 kB JS, 192 kB gzip; chunk-size warning only).

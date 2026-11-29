@@ -53,11 +53,14 @@ export const MODULES = [
     shortEn: 'Compound Angles',
     tagZh: 'COMPOUND ANGLE',
     tagEn: 'COMPOUND ANGLE',
-    subtitleZh: '在矩形內接直角三角形，用四步動畫把 sin(A+B) 與 cos(A+B) 的每一條邊長拆解出來。',
-    subtitleEn: 'Inside a rectangle, four animated steps decompose every side length behind sin(A+B) and cos(A+B).',
+    subtitleZh:
+      '在矩形內接直角三角形，用四步動畫推導複角公式；再把 B 換成 A，逐步得到二倍角與三倍角公式。',
+    subtitleEn:
+      'Four animated steps prove the compound-angle formulae inside a rectangle; setting B = A then yields the double- and triple-angle formulae.',
     formula: [
       '\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B',
-      '\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B',
+      '\\sin 2A=2\\sin A\\cos A',
+      '\\sin 3A=3\\sin A-4\\sin^3 A',
     ],
     Component: CompoundAngleModule,
   },
@@ -70,9 +73,14 @@ export const MODULES = [
     shortEn: 'Sum-to-Product',
     tagZh: 'SUPERPOSITION',
     tagEn: 'SUPERPOSITION',
-    subtitleZh: '兩個不同頻率的波相加，包絡線揭示了 2cos((A−B)x/2) 的幾何意義，也解釋了拍頻現象。',
-    subtitleEn: 'Add two waves of different frequency: the envelope exposes 2cos((A−B)x/2) and explains beats.',
-    formula: ['\\sin Ax+\\sin Bx=2\\sin\\tfrac{A+B}{2}x\\cos\\tfrac{A-B}{2}x'],
+    subtitleZh:
+      '兩個波的疊加與拍頻，配合和差化積、積化和差的逐步動畫推導，並以圖像即時核對每一條恆等式。',
+    subtitleEn:
+      'Wave superposition and beats, plus step-by-step derivations and live graph checks for sum-to-product and product-to-sum.',
+    formula: [
+      '\\sin A+\\sin B=2\\sin\\tfrac{A+B}{2}\\cos\\tfrac{A-B}{2}',
+      '\\sin A\\cos B=\\tfrac12\\big[\\sin(A+B)+\\sin(A-B)\\big]',
+    ],
     Component: SumToProductModule,
   },
   {

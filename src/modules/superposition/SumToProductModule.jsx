@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useLang } from '../../i18n/LanguageContext.jsx';
-import { Panel, Toggle, Stat, PitfallCard } from '../../components/ui/Panel.jsx';
+import { Panel, Toggle, Stat, Segmented, PitfallCard } from '../../components/ui/Panel.jsx';
 import { Slider } from '../../components/ui/Slider.jsx';
 import { Tex } from '../../components/ui/Math.jsx';
 import { BeatsCanvas } from './BeatsCanvas.jsx';
+import { FormulaLab } from './FormulaLab.jsx';
 import { fmt } from '../../lib/format.js';
 
 const TAU = Math.PI * 2;
@@ -26,6 +27,7 @@ export function SumToProductModule() {
   const [B, setB] = useState(4);
   const [showEnvelope, setShowEnvelope] = useState(true);
   const [showComponents, setShowComponents] = useState(true);
+  const [view, setView] = useState('beats');
 
   const d = Math.abs(A - B);
   const beat = d < 1e-9 ? null : (2 * Math.PI) / d;
@@ -42,6 +44,23 @@ export function SumToProductModule() {
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Segmented
+          value={view}
+          onChange={setView}
+          options={[
+            { value: 'beats', label: t('波形疊加', 'Superposition') },
+            { value: 'sum', label: t('和差化積', 'Sum-to-product') },
+            { value: 'product', label: t('積化和差', 'Product-to-sum') },
+          ]}
+        />
+        <span className="text-[10.5px] text-mute">
+          {t('同一組公式，三種看法', 'One family of formulae, three views')}
+        </span>
+      </div>
+
+      {view === 'beats' ? (
+        <>
       <Panel
         eyebrow={t('波形疊加 · SUPERPOSITION', 'SUPERPOSITION')}
         title={t('兩個波，一個合成波', 'Two waves, one sum')}
@@ -238,6 +257,10 @@ export function SumToProductModule() {
           ),
         ]}
       />
+        </>
+      ) : (
+        <FormulaLab mode={view} />
+      )}
     </div>
   );
 }

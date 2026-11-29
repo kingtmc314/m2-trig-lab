@@ -9,12 +9,12 @@ rail buttons: 6
   sliders: 4 swept
   number field A set to 3
   M2 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 10} scrollWidth=1280
-  M3 compound angle: canvases=1 katex={'err': 0, 'empty': 0, 'total': 10} scrollWidth=1280
+  M3 compound angle: canvases=1 katex={'err': 0, 'empty': 0, 'total': 11} scrollWidth=1280
   sliders: 2 swept
-  M3 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 10} scrollWidth=1280
-  M4 superposition: canvases=1 katex={'err': 0, 'empty': 0, 'total': 6} scrollWidth=1280
+  M3 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 11} scrollWidth=1280
+  M4 superposition: canvases=1 katex={'err': 0, 'empty': 0, 'total': 7} scrollWidth=1280
   sliders: 2 swept
-  M4 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 6} scrollWidth=1280
+  M4 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 7} scrollWidth=1280
   M5 limit: canvases=1 katex={'err': 0, 'empty': 0, 'total': 8} scrollWidth=1280
   sliders: 1 swept
   M5 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 8} scrollWidth=1280
