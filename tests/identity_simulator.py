@@ -2,7 +2,7 @@
 
 Desktop 1280 and mobile 390:
   - open Module 6 and the simulator
-  - visit all six identities
+  - visit all twelve identities (six core + six advanced)
   - exercise hint, a distractor, and every correct proof step
   - verify completion, KaTeX, console and horizontal overflow
   - check an undefined numeric angle and the EN labels
@@ -58,7 +58,8 @@ def run(width, height, tag):
         assert page.get_by_text("自己一步一步證明 DSE 恆等式").count() >= 1
 
         chips = page.locator("button[data-problem-id]")
-        assert chips.count() == 6, f"expected 6 identity problems, got {chips.count()}"
+        assert chips.count() == 12, f"expected 12 identity problems, got {chips.count()}"
+        assert page.get_by_text("進階 · ADVANCED").count() >= 1, "advanced group heading missing"
 
         for i in range(chips.count()):
             pid = chips.nth(i).get_attribute("data-problem-id")
@@ -106,6 +107,16 @@ def run(width, height, tag):
         page.wait_for_timeout(250)
         assert page.get_by_text("未定義", exact=True).count() == 0, "defined angle still reported undefined"
 
+        # Advanced identity: π/4 is a genuine hole, π/6 is defined.
+        page.locator('button[data-problem-id="triple-difference-over-triple-sum"]').click()
+        page.wait_for_timeout(250)
+        page.get_by_role("button", name="π/4", exact=True).last.click()
+        page.wait_for_timeout(250)
+        assert page.get_by_text("未定義", exact=True).count() >= 1, "advanced domain hole not reported"
+        page.get_by_role("button", name="π/6", exact=True).last.click()
+        page.wait_for_timeout(250)
+        assert page.get_by_text("未定義", exact=True).count() == 0, "defined advanced angle reported undefined"
+
         page.screenshot(path=f"shots/{tag}-identity-simulator.png", full_page=True)
 
         # English labels.
@@ -113,6 +124,14 @@ def run(width, height, tag):
         page.wait_for_timeout(400)
         assert page.get_by_text("Prove a DSE identity step by step").count() >= 1
         assert page.get_by_text("NEXT MOVE").count() >= 1
+        page.locator('button[data-problem-id="triple-sine-expansion"]').click()
+        page.wait_for_timeout(300)
+        assert page.get_by_text("Expand sin3θ").count() >= 1, "advanced chip missing in EN"
+        assert page.get_by_text("ADVANCED", exact=True).count() >= 1, "advanced badge missing in EN"
+        assert page.get_by_text("To write 3θ as 2θ + θ").count() >= 1, "advanced prompt missing in EN"
+        page.get_by_role("button", name="Hint").click()
+        page.wait_for_timeout(150)
+        assert page.get_by_text("Hide hint").count() >= 1, "advanced hint missing in EN"
         check_page(page, "simulator EN", width)
         page.screenshot(path=f"shots/{tag}-identity-simulator-en.png", full_page=True)
         page.get_by_role("button", name="中文", exact=True).click()

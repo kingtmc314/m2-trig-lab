@@ -10,6 +10,8 @@
  * TeX strings use String.raw so backslashes are literal.
  */
 
+import { ADVANCED_IDENTITY_PROBLEMS } from './advancedIdentityProblems.js';
+
 const nearZero = (x) => Math.abs(x) < 1e-9;
 
 export const IDENTITY_PROBLEMS = [
@@ -839,6 +841,7 @@ export const IDENTITY_PROBLEMS = [
     finalEn: 'Apply sum-to-product to both, cancel the common factor, and the result is tan((A+B)/2); the proof is complete.',
     finalTex: String.raw`\frac{\sin A+\sin B}{\cos A+\cos B}=\tan\frac{A+B}{2}`,
   },
+  ...ADVANCED_IDENTITY_PROBLEMS,
 ];
 
 export const IDENTITY_STRATEGIES = [

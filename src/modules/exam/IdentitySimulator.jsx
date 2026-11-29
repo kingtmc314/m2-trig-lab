@@ -28,6 +28,9 @@ export function IdentitySimulator() {
   const [showProof, setShowProof] = useState(false);
   const [theta, setTheta] = useState(P / 4);
 
+  const numberedProblems = IDENTITY_PROBLEMS.map((p, i) => ({ ...p, number: i + 1 }));
+  const coreProblems = numberedProblems.filter((p) => p.level !== 'advanced');
+  const advancedProblems = numberedProblems.filter((p) => p.level === 'advanced');
   const problem = IDENTITY_PROBLEMS.find((p) => p.id === problemId) ?? IDENTITY_PROBLEMS[0];
   const done = history.length >= problem.steps.length;
   const step = done ? null : problem.steps[history.length];
@@ -89,8 +92,14 @@ export function IdentitySimulator() {
             </h3>
             <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-graphite sm:text-[11.5px]">
               {t(
-                '選一條恆等式，自己決定下一步。系統會檢查每一步能否把左邊化簡，並解釋背後用了哪條公式；卡住時可以看提示。',
-                'Choose an identity and decide each next move. The simulator checks whether the step simplifies the left side and explains the formula used; take a hint if you get stuck.',
+                '12 條 DSE 恆等式（6 基礎 + 6 進階），自己決定下一步。系統會檢查每一步能否把左邊化簡，並解釋背後用了哪條公式；卡住時可以看提示。',
+                'Twelve DSE identities (6 core + 6 advanced). Decide each next move; the simulator checks whether it simplifies the left side and explains the formula used. Take a hint if you get stuck.',
+              )}
+            </p>
+            <p className="mt-1 max-w-2xl text-[9.5px] leading-relaxed text-mute">
+              {t(
+                '模擬器示範一條標準路線；若選了其他等價但較繞路的做法，系統會提示較直接的一步。',
+                'The simulator follows one standard route; if you choose another valid but longer route, it will point you to a more direct step.',
               )}
             </p>
           </div>
@@ -112,32 +121,55 @@ export function IdentitySimulator() {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {IDENTITY_PROBLEMS.map((p, i) => {
-            const on = p.id === problem.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                data-problem-id={p.id}
-                onClick={() => selectProblem(p.id)}
-                aria-pressed={on}
-                className={`shrink-0 rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
-                  on
-                    ? 'border-ink bg-ink text-white'
-                    : 'border-rule bg-white text-graphite hover:border-signal/40 hover:text-ink'
-                }`}
-              >
-                <span className={`num mr-1 text-[8.5px] ${on ? 'text-white/55' : 'text-mute'}`}>0{i + 1}</span>
-                <span className="text-[10.5px] font-semibold">{t(p.shortZh, p.shortEn)}</span>
-              </button>
-            );
-          })}
+        <div className="mt-3 space-y-2">
+          {[
+            { key: 'core', label: t('基礎 · CORE', 'CORE'), items: coreProblems },
+            { key: 'advanced', label: t('進階 · ADVANCED', 'ADVANCED'), items: advancedProblems },
+          ].map((group) => (
+            <div key={group.key}>
+              <div className={`eyebrow text-[8px] ${group.key === 'advanced' ? 'text-coral' : 'text-mute'}`}>
+                {group.label}
+              </div>
+              <div className="mt-1 flex flex-wrap gap-1.5">
+                {group.items.map((p) => {
+                  const on = p.id === problem.id;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      data-problem-id={p.id}
+                      onClick={() => selectProblem(p.id)}
+                      aria-pressed={on}
+                      className={`shrink-0 rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
+                        on
+                          ? 'border-ink bg-ink text-white'
+                          : group.key === 'advanced'
+                            ? 'border-coral/25 bg-white text-graphite hover:border-coral/55 hover:text-ink'
+                            : 'border-rule bg-white text-graphite hover:border-signal/40 hover:text-ink'
+                      }`}
+                    >
+                      <span className={`num mr-1 text-[8.5px] ${on ? 'text-white/55' : 'text-mute'}`}>
+                        {String(p.number).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10.5px] font-semibold">{t(p.shortZh, p.shortEn)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="mt-2 rounded-lg border border-rule bg-paper/60 px-3 py-2">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <span className="eyebrow text-[8.5px] text-signal">{t('目標恆等式 · TARGET', 'TARGET IDENTITY')}</span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="eyebrow text-[8.5px] text-signal">{t('目標恆等式 · TARGET', 'TARGET IDENTITY')}</span>
+              {problem.level === 'advanced' ? (
+                <span className="rounded bg-coral/10 px-1.5 py-0.5 text-[8px] font-semibold text-coral">
+                  {t('進階', 'ADVANCED')}
+                </span>
+              ) : null}
+            </div>
             <span className="text-[9px] text-mute">{t('只變形左邊', 'Transform the left side only')}</span>
           </div>
           <div className="mt-1 overflow-x-auto">

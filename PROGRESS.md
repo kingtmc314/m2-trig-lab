@@ -24,13 +24,17 @@ Live: https://kingtmc314.github.io/m2-trig-lab/ (source: `gh-pages` branch, root
 
 ## Identity-proof simulator
 - Module 6 now has a dedicated simulator launcher below the four question types.
-- `identityProblems.js` contains six DSE-style identities as small proof state machines: triple-angle
-  fractions, double-angle fraction, quartic difference, tan + cot, cos2/(1+sin2), and sum-to-product.
+- `identityProblems.js` composes six core and six advanced DSE-style identities as small proof state
+  machines: triple-angle fractions, double-angle fraction, quartic difference, tan + cot,
+  cos2/(1+sin2), sum-to-product, sin3θ/cos3θ expansions, cotθ − tanθ, a triple-angle fraction,
+  and two compound-angle product identities.
 - `IdentitySimulator.jsx` lets students choose each next move, gives targeted feedback for
   distractors, offers hints and a full proof, shows the current LHS, tracks completed steps, and
   includes a live numeric check with domain holes.
-- The six proofs are 3–4 steps each. Every correct choice is stored with its resulting expression and
-  reason; wrong choices explain why the move is unhelpful or invalid at that point.
+- The twelve proofs are 3–5 steps each. Every correct choice is stored with its resulting expression
+  and reason; wrong choices explain why the move is unhelpful or invalid at that point.
+- The selector groups problems into CORE and ADVANCED sections; advanced problems carry an
+  `ADVANCED` badge and use the same LaTeX, hint, completion and numeric-check machinery.
 - On the final correct step the complete model proof opens automatically, so the finished state
   doubles as a DSE-style answer template rather than leaving an empty workspace.
 
@@ -39,11 +43,12 @@ Live: https://kingtmc314.github.io/m2-trig-lab/ (source: `gh-pages` branch, root
   step navigation, presets, P drag, EN/ZH switch.
 - `tests/new_content_sweep.py` at 1280×900 and 390×844: all three Module 3 tabs, all three Module 4
   tabs, sin/cos toggles, sliders, step navigation, live checks, formula sheets and EN labels.
-- `tests/identity_simulator.py` at 1280×900 and 390×844: all six identities, hints, a distractor,
-  every correct step, completion, undefined θ = π/2, defined θ = π/4 and EN labels.
+- `tests/identity_simulator.py` at 1280×900 and 390×844: all twelve identities, hints, a distractor,
+  every correct step, completion, undefined θ = π/2, defined θ = π/4, advanced EN labels and the
+  advanced problem prompt.
 - Results: 0 `.katex-error`, 0 console/page errors, no horizontal overflow.
 - 390×844 pass: no horizontal overflow; compact canvas labels on narrow widths.
-- `npm run build` succeeds (705 kB JS, 214 kB gzip; chunk-size warning only).
+- `npm run build` succeeds (chunk-size warning only).
 
 ## Notes
 - Canvas text must never receive LaTeX; use `piText` / plain Unicode instead.

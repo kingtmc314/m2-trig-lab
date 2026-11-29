@@ -107,9 +107,9 @@ export const MODULES = [
     tagZh: 'EXAM STUDIO',
     tagEn: 'EXAM STUDIO',
     subtitleZh:
-      '四類 DSE M2 常見題型：通解、恆等式、輔角形式與微積分應用；另設恆等式證明模擬器，每題附考評局常犯錯誤。',
+      '四類 DSE M2 常見題型：通解、恆等式、輔角形式與微積分應用；另設 12 條恆等式證明模擬器，每題附考評局常犯錯誤。',
     subtitleEn:
-      'Four DSE M2 question types — general solutions, identities, auxiliary angle and calculus — plus an interactive identity-proof simulator, each with exam pitfalls.',
+      'Four DSE M2 question types — general solutions, identities, auxiliary angle and calculus — plus a 12-problem identity-proof simulator, each with exam pitfalls.',
     formula: [
       '2\\cos^2x+3\\sin x-3=0',
       '\\dfrac{d}{dx}(x\\sin x)=\\sin x+x\\cos x',
