@@ -264,7 +264,7 @@ export function FormulaLab({ mode }) {
                   </div>
 
                   {i <= step ? (
-                    <div className="mt-1.5 space-y-1">
+                    <div className="mt-1.5 animate-[fade_320ms_ease-out] space-y-1">
                       <div className="overflow-x-auto rounded-md bg-white/70 px-2 py-1">
                         <Tex tex={s.tex} className="text-[12px]" />
                       </div>
