@@ -48,6 +48,8 @@
 - [x] 發佈 `dist/` 到 `gh-pages`（含 `.nojekyll`）
 - [x] 啟用 GitHub Pages 並驗證網址
 - [x] 線上版 200、KaTeX 0 錯誤、Console 0 錯誤
+- [x] 連結 Vercel 專案至 GitHub repo，推送 `main` 自動 production 部署
+- [x] 驗證 Vercel 線上版 12 條恆等式、全站六模組、手機 390 無溢出
 
 ## 可選未來改進
 

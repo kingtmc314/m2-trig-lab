@@ -4,7 +4,7 @@
 
 A bilingual (Traditional Chinese / English) interactive trigonometry lab for HKDSE Mathematics Extended Part Module 2, built with React, Tailwind CSS, KaTeX and HTML5 Canvas.
 
-**Live demo:** <https://kingtmc314.github.io/m2-trig-lab/>
+**Live demo:** [GitHub Pages](https://kingtmc314.github.io/m2-trig-lab/) · [Vercel](https://m2-trig-lab.vercel.app/)
 
 ![M2 三角學實驗室預覽](docs/preview.png)
 
@@ -85,8 +85,12 @@ src/
 
 ## 部署 · Deployment
 
-本專案以相對路徑 `base: './'` 建置，適合 GitHub Pages 專案網站。`main` 分支保存原始碼，
-`gh-pages` 分支保存建置產物；GitHub Pages 的來源設為 `gh-pages` 分支的 `/` 根目錄。
+本專案以相對路徑 `base: './'` 建置，同一份 `dist/` 可同時部署到 GitHub Pages 與 Vercel。
+`main` 分支保存原始碼；`gh-pages` 分支保存 GitHub Pages 的建置產物。
+
+### GitHub Pages
+
+GitHub Pages 的來源設為 `gh-pages` 分支的 `/` 根目錄。
 
 ```bash
 npm run build
@@ -98,6 +102,14 @@ git push -f origin gh-pages
 ```
 
 更新網站時，重新執行 `npm run build`，將新的 `dist/` 內容推送到 `gh-pages` 即可。
+
+### Vercel
+
+`vercel.json` 已固定 Vite 設定（`npm run build` → `dist/`）。GitHub repo 已連結 Vercel 專案
+`m2-trig-lab`，每次推送 `main` 都會自動建立 production deployment。
+
+- Vercel：<https://m2-trig-lab.vercel.app/>
+- GitHub Pages：<https://kingtmc314.github.io/m2-trig-lab/>
 
 ## 授權 · License
 

@@ -1,8 +1,9 @@
 # Build status (final)
 
 Project: Vite 7 + React 19 + Tailwind v4 + KaTeX 0.16 + Canvas 2D.
-Repo: `kingtmc314/m2-trig-lab` · GitHub Pages.
-Live: https://kingtmc314.github.io/m2-trig-lab/ (source: `gh-pages` branch, root).
+Repo: `kingtmc314/m2-trig-lab` · GitHub Pages + Vercel.
+Live: https://kingtmc314.github.io/m2-trig-lab/ (source: `gh-pages` branch, root)
+and https://m2-trig-lab.vercel.app/ (Vercel production, linked to `main`).
 
 ## Delivered
 - Six modules wired in `src/modules/registry.jsx`: unit circle, transformations, compound angle,
@@ -46,9 +47,16 @@ Live: https://kingtmc314.github.io/m2-trig-lab/ (source: `gh-pages` branch, root
 - `tests/identity_simulator.py` at 1280×900 and 390×844: all twelve identities, hints, a distractor,
   every correct step, completion, undefined θ = π/2, defined θ = π/4, advanced EN labels and the
   advanced problem prompt.
+- The same identity and full-site sweeps pass against `https://m2-trig-lab.vercel.app/`.
 - Results: 0 `.katex-error`, 0 console/page errors, no horizontal overflow.
 - 390×844 pass: no horizontal overflow; compact canvas labels on narrow widths.
 - `npm run build` succeeds (chunk-size warning only).
+
+## Deployment
+- GitHub Pages publishes `dist/` to `gh-pages`.
+- Vercel project `m2-trig-lab` (`prj_VBpFEbJD0FfBPNi7dm5rkMhrs5vA`) is linked to
+  `kingtmc314/m2-trig-lab` on GitHub; pushes to `main` deploy automatically.
+- `vercel.json` pins the Vite build (`npm run build` → `dist/`).
 
 ## Notes
 - Canvas text must never receive LaTeX; use `piText` / plain Unicode instead.
