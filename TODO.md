@@ -53,6 +53,6 @@
 
 ## 可選未來改進
 
-- [ ] 以 `manualChunks` 拆分 KaTeX，降低首屏 JS（目前 gzip ≈ 192 kB）
+- [ ] 以 `manualChunks` 拆分 KaTeX，降低首屏 JS（目前 gzip ≈ 222 kB）
 - [ ] 加入更多 DSE 歷屆題型與可匯出的學習報告
 - [ ] 以 Web Worker 預計算大型圖表資料
